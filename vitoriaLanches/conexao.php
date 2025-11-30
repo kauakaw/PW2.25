@@ -19,4 +19,13 @@ function conectarBanco() {
 
     return $conn;
 }
+
+function consulta($sql){
+    $conn = conectarBanco();
+    $stmt = $conn->prepare($sql);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    return $result;
+}
 ?>

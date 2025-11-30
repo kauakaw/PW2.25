@@ -71,6 +71,27 @@
             font-size: 14px;
             color: #666;
         }
+        .cardapio-container {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+   gap: 20px;
+}
+
+.card {
+   border: 1px solid #ddd;
+   padding: 15px;
+   border-radius: 10px;
+   text-align: center;
+   background: #fff;
+   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card img {
+   max-width: 100%;
+   height: 150px;
+   object-fit: cover;
+   border-radius: 8px;
+}
     </style>
 </head>
 <body>
@@ -85,7 +106,6 @@
     </nav>
 
     <main>
-        <h2>Área Administrativa</h2>
 
         <?php      
         if(isset($_GET['pagina'])) {
@@ -96,8 +116,65 @@
                 echo "<p style='text-align:center; color:red;'>Página não encontrada.</p>";
             }
         } else {
-            echo "<p style='text-align:center;'>Bem-vindo ao painel administrativo! Escolha uma opção acima.</p>";
-        }
+
+    echo "<h2>Cardápio</h2>";
+          
+
+    include_once 'class.php';
+    include_once 'conexao.php';
+
+    $sql = "SELECT * FROM tb_produto";
+    $result = consulta($sql);
+
+    $indice_de_produto = 0;
+    $produtos = [];
+
+    if ($result->num_rows > 0) {
+
+        echo "<div class='cardapio-container'>";    
+
+        while ($row = $result->fetch_assoc()) {
+
+            $produtos[$indice_de_produto] = new Produto(
+                htmlspecialchars($row['tb_produto_id'], ENT_QUOTES, 'UTF-8'),
+                htmlspecialchars($row['tb_produto_nome'], ENT_QUOTES, 'UTF-8'),
+                htmlspecialchars($row['tb_produto_desc'], ENT_QUOTES, 'UTF-8'),
+                htmlspecialchars($row['tb_produto_preco_unit'], ENT_QUOTES, 'UTF-8'),
+                htmlspecialchars($row['fk_tipo_produto_id'], ENT_QUOTES, 'UTF-8'),
+                htmlspecialchars($row['tb_produto_imagem'], ENT_QUOTES, 'UTF-8')
+            );
+
+            echo "<div class='card'>";    
+            echo "<h3>" . $produtos[$indice_de_produto]->nome . "</h3>";
+            echo "<img src='" . $produtos[$indice_de_produto]->imagem . "' alt='" . $produtos[$indice_de_produto]->nome . "'>";
+            echo "<p>" . $produtos[$indice_de_produto]->descricao . "</p>";
+            echo "<p>Preço: R$ " . number_format($produtos[$indice_de_produto]->preco_unitario, 2, ',', '.') . "</p>";
+            ?>
+
+            <form method="POST" action="controls/adicionar_carrinho.php">
+                <input type="hidden" name="id_produto" value="<?php echo $produtos[$indice_de_produto]->id; ?>">
+                <input type="hidden" name="nome_produto" value="<?php echo $produtos[$indice_de_produto]->nome; ?>">
+                <input type="hidden" name="descricao_produto" value="<?php echo $produtos[$indice_de_produto]->descricao; ?>">
+                <input type="hidden" name="preco_unitario" value="<?php echo $produtos[$indice_de_produto]->preco_unitario; ?>">
+                <input type="hidden" name="quantidade" value="1">
+                <input type="hidden" name="observacao" value="">
+                <button class="btn-atualizar" type="submit">Adicionar ao Carrinho</button>
+            </form>
+
+            <?php
+            echo "</div>"; 
+            $indice_de_produto++;
+
+        } 
+
+        echo "</div>"; 
+
+    } else {
+        echo "<p>Nenhum produto encontrado no cardápio.</p>";  
+    }
+}
+
+
         ?>
     </main>
 

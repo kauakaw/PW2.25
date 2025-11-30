@@ -35,7 +35,7 @@
       margin-bottom: 25px;
       color: #333;
     }
-    input, select {
+    input{
       width: 90%;
       padding: 12px;
       margin: 10px 0;
@@ -43,11 +43,6 @@
       border-radius: 8px;
       font-size: 14px;
       transition: 0.3s;
-    }
-    input:focus, select:focus {
-      border-color: #b71c1c;
-      outline: none;
-      box-shadow: 0 0 6px #f44336;
     }
     button {
       width: 45%;
@@ -84,15 +79,6 @@
     <form method="post">
       <input type="text" name="username" placeholder="Digite o usuário" required>
       <input type="password" name="senha" placeholder="Digite a senha" required>
-      <select name="tipouser">
-        <?php 
-        require_once 'funcoes.php';
-        $tipos = listar_tipo();
-        foreach ($tipos as $item):
-          echo "<option value=".$item['tb_tipo_login_id'].">".$item['tb_tipo_login_desc']."</option>";
-        endforeach;
-        ?>
-      </select>
       <br>
       <button type="submit" name="acao" value="1">ENTRAR</button>
       <button type="submit" name="acao" value="2">CADASTRAR</button>
@@ -105,10 +91,9 @@
    $_SESSION['nome'] = $_POST['username']; 
    $acao = $_POST['acao']; 
    $nome = $_POST['username']; 
-   $senha = $_POST['senha']; 
-   $tipo = $_POST['tipouser']; 
+   $senha = $_POST['senha'];
    if($acao == "1"){ 
-    verificar($nome, $senha, $tipo); 
+    verificar($nome, $senha); 
     } elseif ($acao == "2") { 
         cad($nome, $senha, $tipo); } 
     } ?>
