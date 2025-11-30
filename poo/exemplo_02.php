@@ -1,0 +1,20 @@
+<?php
+    class PrimeiraClasse
+    {
+        public $a = 1;
+        public $b = 2;
+        public $c = 3;
+    }
+
+    $obj1 = new PrimeiraClasse();
+
+    $obj1 -> a = 5;
+
+    $obj2 = new PrimeiraClasse();
+
+    $obj2 -> a = 10;
+
+    echo ("Valor de a no obj1 $obj1->a");
+    echo ("<br> Valor de a no obj2 $obj2->a");
+
+?>
